@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OrcaRouter Sales Playbook, in plain words</title>
+<style>
+:root {
+    --bg: #ffffff;
+    --text: #000000;
+    --muted: #666666;
+    --border: #e5e5e5;
+    --accent: #000000;
+    --gray: #f7f7f7;
+    --warn-bg: #fff7e6;
+    --warn-border: #e6a700;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+}
+.nav {
+    position: sticky;
+    top: 0;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 100;
+    flex-wrap: wrap;
+}
+.nav-brand {
+    font-weight: 900;
+    font-size: 14px;
+    letter-spacing: -0.5px;
+    text-transform: uppercase;
+    margin-right: auto;
+}
+.nav a {
+    text-decoration: none;
+    color: var(--muted);
+    font-weight: 600;
+    font-size: 13px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    transition: all 0.2s;
+}
+.nav a:hover { color: var(--text); background: var(--gray); }
+.nav a.active { color: var(--text); background: var(--gray); font-weight: 700; }
+.container { max-width: 820px; margin: 0 auto; padding: 40px 24px 80px; }
+.hero { margin-bottom: 40px; }
+.hero h1 {
+    font-size: 40px;
+    font-weight: 900;
+    letter-spacing: -2px;
+    line-height: 1.05;
+    margin-bottom: 14px;
+}
+.hero p { font-size: 17px; color: var(--muted); max-width: 640px; }
+.badge { display: inline-block; padding: 4px 10px; background: var(--text); color: #fff; font-size: 11px; font-weight: 800; border-radius: 4px; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 14px;
+    margin-bottom: 40px;
+}
+.stat { border: 1px solid var(--border); border-radius: 12px; padding: 18px; background: var(--gray); }
+.stat .num { font-size: 24px; font-weight: 900; letter-spacing: -1px; }
+.stat .label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 4px; }
+.section { display: none; animation: fadeIn 0.3s ease-in; }
+.section.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 20px;
+    background: var(--bg);
+}
+.card h2 { font-size: 22px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 12px; }
+.card h3 { font-size: 16px; font-weight: 700; margin: 22px 0 8px; }
+.card p { color: var(--text); font-size: 16px; margin-bottom: 10px; }
+.card p.muted { color: var(--muted); }
+.card ul { margin: 8px 0 8px 20px; font-size: 16px; }
+.card li { margin-bottom: 8px; }
+.card strong { font-weight: 700; }
+.card table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+.card th { text-align: left; font-weight: 700; border-bottom: 2px solid var(--text); padding: 8px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+.card td { padding: 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.timeline { position: relative; padding-left: 24px; border-left: 2px solid var(--text); }
+.tl-item { margin-bottom: 26px; position: relative; }
+.tl-item::before {
+    content: "";
+    position: absolute;
+    left: -31px;
+    top: 6px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--text);
+}
+.tl-date { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); margin-bottom: 4px; }
+.tl-title { font-size: 18px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 6px; }
+.tl-body { font-size: 16px; }
+.quote {
+    border-left: 3px solid var(--text);
+    padding: 4px 0 4px 16px;
+    margin: 14px 0;
+    font-size: 16px;
+}
+@media (max-width: 640px) {
+    .hero h1 { font-size: 30px; }
+    .nav { gap: 4px; }
+    .nav a { padding: 6px 8px; font-size: 12px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+    <div class="nav-brand">OrcaRouter + OrcaCyber</div>
+    <a href="#" onclick="showTopTab('arc'); return false;" id="nav-arc">The arc</a>
+    <a href="#" onclick="showTopTab('playbook'); return false;" id="nav-playbook">Playbook today</a>
+    <a href="#" onclick="showTopTab('learned'); return false;" id="nav-learned">What we learned</a>
+    <a href="#" onclick="showTopTab('build'); return false;" id="nav-build">The build</a>
+    <a href="#" onclick="showTopTab('assets'); return false;" id="nav-assets">Assets</a>
+</nav>
+
+<div class="container">
+
+<div class="hero">
+    <span class="badge">For Yi &middot; Dec 2, 2026</span>
+    <h1>The playbook, and how it got here</h1>
+    <p>Everything the OrcaRouter and OrcaCyber sales team runs on, in plain words. Where we started, what we changed, what the field taught us, and where we go next. Every number on this page traces to a repo, a live page, or a field record listed at the end.</p>
+</div>
+
+<div class="stats">
+    <div class="stat"><div class="num">200+</div><div class="label">Models, one endpoint</div></div>
+    <div class="stat"><div class="num">0%</div><div class="label">Markup, ever</div></div>
+    <div class="stat"><div class="num">$3 vs $25</div><div class="label">Per M tokens vs Mythos</div></div>
+    <div class="stat"><div class="num">98%+</div><div class="label">CyberGym, our eval</div></div>
+    <div class="stat"><div class="num">12</div><div class="label">Completes per rep, monthly</div></div>
+    <div class="stat"><div class="num">9</div><div class="label">Target segments</div></div>
+</div>
+
+<!-- THE ARC -->
+<div class="section active" id="arc">
+    <div class="card">
+        <h2>The arc</h2>
+        <p class="muted">Five months, three pivots, and a product line that never stopped moving. Every release changed the playbook: who we chase, what we say, how we sell. The playbook tab carries the current state.</p>
+    </div>
+    <div class="card">
+        <div class="timeline">
+            <div class="tl-item">
+                <div class="tl-date">Jul 2026</div>
+                <div class="tl-title">The baseline: a gateway pitch wearing FlashLabs' name</div>
+                <div class="tl-body"><p>The first playbook had one motion, one ICP, and the wrong identity. Sellers introduced themselves as FlashLabs, the ICP was VP Eng and CTO at $100K+ per month inference spend, and the pitch was three pillars (reliability, security, cost), four pitches, a memorized 30-second line, a 90-day POC close, and a 20-account enterprise list. The receipts were real: 63.6% AE-sourced win rate versus 5.8% SDR-sourced, $4,800 median deal, 37 days to close. But the closes were soft and the whole book described the gateway only. That was the starting point.</p></div>
+            </div>
+            <div class="tl-item">
+                <div class="tl-date">Sep 2026</div>
+                <div class="tl-title">The pitch refresh: data over intuition</div>
+                <div class="tl-body"><p>We studied 1,764 companies we wanted to sell to. The vocabulary gap was the finding: 3% described themselves by cost, one in twenty said "inference", and the buyers were founders and CEOs, not infrastructure committees. The rules changed with it: never open with "AI gateway", never lead with cost, never pitch the router as an AI product to AI builders. Claim hygiene became structural, with dated receipts everywhere, and we stopped defending the site's "40+ providers" against our own catalog's 16 prefixes. The Enterprise Briefing deck landed, built around the replay pilot: the buyer measures us on their own traffic instead of taking our word.</p></div>
+            </div>
+            <div class="tl-item">
+                <div class="tl-date">Oct 2026</div>
+                <div class="tl-title">The split and the cyber turn</div>
+                <div class="tl-body"><p>OrcaRouter split from FlashLabs into its own team and its own CRM portal, and the cyber motion was born. OrcaCyber Zero 1.5 launched inside a gated Security Research tier: business verification, authorized work only, the gate sold as the trust story. The cyber line grew fast, Ultra, Flash, Nano, and the K3.1 Pro abliterated model, and the catalog kept absorbing new frontier models as they shipped. The outreach engine shipped eight plays, a message library, and per-rep mission briefs. Yi's messaging rule landed the same month: keep it short, name the model, put the evals in, say it plugs into any harness, own the model, never sound like a brochure. Fluff-to-Fact followed: a claim without a number is fluff. And 154 leads got classified into tiers, RED through GRAY, which is still how we route every lead today.</p></div>
+            </div>
+            <div class="tl-item">
+                <div class="tl-date">Oct-Nov 2026</div>
+                <div class="tl-title">The coaching loop: the playbook learns from its own field</div>
+                <div class="tl-body"><p>The 1:1 series set the operating standard: comment-first, two-line DMs, one open question, tier CTA, humanizer pass. A grader scores every draft against eight checks, and a coaching board publishes named feedback from Yi and Jaccob per rep. Two technical sales reps joined with mission briefs and the 12-completes floor. The channels delivered the hard lesson: Discord and X build credibility and surface pain, LinkedIn books the meeting. Noah's Joe v2 message became the reference point, the turnaround from the draft Yi flagged as AI slop.</p></div>
+            </div>
+            <div class="tl-item">
+                <div class="tl-date">Nov 2026</div>
+                <div class="tl-title">The catalog moved under our feet</div>
+                <div class="tl-body"><p>New models and products landed weekly, and each one changed the playbook. Gemini 4 Carbon was routable the same day it went GA (Nov 11), and its price doubling on Dec 1 became a dated urgency lever. Qwen4 Max reached the catalog five days after GA (Nov 21). Fable 5.2 shipped with a 100% deposit match, DeepSeek V4.1 Flash billed at off-peak rates, and the GPT-6.x line arrived with the 6.2 pages that 404. Orca Shield (Nov 9), OrcaC2 (Nov 18), and OrcaPod (hosted pentesting harnesses) turned the cyber line into a stack. Catalog freshness became a sales angle: one contract covers every provider, and the newest model sits behind the same key. Every correction along the way, Team from $49 to $499, the provider count, the unverified $125 figure, hardened the standing rule: quote the live page, date every number.</p></div>
+            </div>
+            <div class="tl-item">
+                <div class="tl-date">Nov-Dec 2026</div>
+                <div class="tl-title">Training kept pace</div>
+                <div class="tl-body"><p>Every release shipped with its own training. The Zero sales training page (Nov 5), the Shield session page (Nov 19), the AE knowledge base, and the December kickoff (Dec 1) with the seasonal playbook. When a product changes, the page changes first.</p></div>
+            </div>
+            <div class="tl-item">
+                <div class="tl-date">Dec 2026</div>
+                <div class="tl-title">Research stage: the review</div>
+                <div class="tl-body"><p>Where it stands now: nine target segments, a competitive picture that names Weave and Nadir as the live threats, the OpenRouter fee-math wedge as the highest-intent cold entry, and a field sample of our own messages graded honestly against the standard. December is the freeze window and the research month; budgets reopen January 5.</p></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- PLAYBOOK TODAY -->
+<div class="section" id="playbook">
+
+    <div class="card">
+        <h2>1. ICP: who we sell to</h2>
+        <p>Nine segments, each with its own buyer, pain, and wedge. The tier system decides the play, and there are two levels in every account: the engineer who would actually run the model pulls from the bottom, the principal or CISO signs from the top.</p>
+        <table>
+            <tr><th>Segment</th><th>Who decides</th><th>Wedge</th></tr>
+            <tr><td>Pentest and red team firms (Bishop Fox, NCC, Rapid7, NetSPI, SpecterOps)</td><td>Red team lead, principal; CISO signs</td><td>Throughput per senior hour, 1M context, findings that validate</td></tr>
+            <tr><td>MSSPs and consultancies (Optiv, GuidePoint, Coalfire)</td><td>Practice lead, CISO</td><td>White-label, sell security at 1/8 the model cost, compliance evidence</td></tr>
+            <tr><td>Bug bounty platforms (HackerOne, Bugcrowd, Intigriti)</td><td>Triage lead</td><td>Reproduce before human review; the backlog numbers</td></tr>
+            <tr><td>AI security vendors (HiddenLayer, Straiker, Gray Swan, Pillar)</td><td>Researcher, product engineer</td><td>Attack our model, verify their findings, eval partnership</td></tr>
+            <tr><td>Gov and defense (Booz Allen, Leidos, CACI)</td><td>Program lead</td><td>Gated access, audit trail, compliance evidence; long cycle, enterprise motion</td></tr>
+            <tr><td>AI-native product companies (Decagon, Sierra, Genspark, Sourcegraph)</td><td>Head of AI, Head of Eng</td><td>The gateway: agent firewall, no retention, multi-model routing</td></tr>
+            <tr><td>OffSec partner network (academies, distributors)</td><td>Academy director, channel lead</td><td>Education angle, CTF gate, embed Zero in the curriculum</td></tr>
+            <tr><td>OSS maintainers and OpenRouter apps (Dify, LibreChat, Zed, Cline)</td><td>Maintainer, founder</td><td>The fee math, the one-line switch; revenue where there is a cloud</td></tr>
+            <tr><td>OpenRouter heavy users (HighLevel is the named example)</td><td>Founder, CTO; Yi joins the big ones</td><td>Better service, no markup</td></tr>
+        </table>
+        <h3>The tiers</h3>
+        <p>RED: red teamers, AI security researchers, exploit developers. BLUE: security firms and consultancies. DROP: AI engineers at non-security companies, parked for the gateway. JUNK: skip. GRAY: tailored angle only. Tier first, play second.</p>
+        <h3>The five urgency signals, the reason to call now</h3>
+        <ul>
+            <li>Burned by an outage: their provider went down and their product went with it.</li>
+            <li>Hiring AI infrastructure roles: the job post describes the problem we solve.</li>
+            <li>Visible material AI spend: earnings calls, AI as a core feature.</li>
+            <li>Deploying agents with tool use: one prompt injection becomes data exfiltration.</li>
+            <li>Regulated industry plus AI: the compliance packs are the wedge.</li>
+        </ul>
+        <h3>Do not chase</h3>
+        <p>Pre-revenue startups, OpenAI-only shops by policy, teams that already built their own gateway, teams under five engineers, academic labs. Qualify fast: a cyber buyer who cannot clear business verification cannot use the tier, so surface that early.</p>
+    </div>
+
+    <div class="card">
+        <h2>2. Pain: what hurts each segment</h2>
+        <ul>
+            <li><strong>Model sprawl.</strong> Every provider is a separate key, a separate contract, a separate quota, and a separate security review. Someone has to answer what it all costs and what happens when one goes down.</li>
+            <li><strong>The hard-rate gap.</strong> Most traffic is routine and all of it bills at the frontier rate. A static choice cannot tell a one-line classification from multi-step reasoning, so both pay the expensive rate. The pilot measures the buyer's own gap.</li>
+            <li><strong>Fee math.</strong> OpenRouter's own docs show a 5.5% fee on credit top-ups and 5% on BYOK above the allowance. At volume that is real money that never shows on a token chart.</li>
+            <li><strong>Reliability.</strong> When a lab degrades, customer-facing AI breaks, and the users blame the buyer, not the provider.</li>
+            <li><strong>Agent risk.</strong> Agents with tool access can exfiltrate data or destroy infrastructure, and most teams have no layer that grades a tool call before it runs.</li>
+            <li><strong>The cyber backlog.</strong> Bug bounty triage queues are surging (HackerOne backlog up 131%, Bugcrowd triage queues up 388%) and pentest teams spend senior hours reproducing and validating findings. Most scanners drown teams in P3 noise; the P0s and P1s are what actually sink companies.</li>
+            <li><strong>The re-benchmarking treadmill.</strong> Frontier models ship weekly. Static routing rules drift until a human notices.</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2>3. Solution: what we offer</h2>
+        <p><strong>The gateway.</strong> One OpenAI-compatible endpoint in front of 200+ models. It grades each request and sends it to the model that fits, fails over when a provider stumbles, screens prompts, governs agent tool calls, and takes zero markup. You keep paying the provider's published price; we make money on the plan, not your tokens.</p>
+        <p><strong>The cyber line.</strong> Zero 1.5 finds the bugs that matter (P0/P1s and zero-days) and does not cry wolf: $3 per million tokens in against $25 for the named competitor, 1M context, 100% on Cybench (our number, labeled ours). Ultra does whole-repo scanning. OrcaC2 returns machine-readable verdicts at $0.001 per call. OrcaPod runs hosted pentesting harnesses on isolated cloud workers. Access is gated to verified, authorized teams, and we sell the gate as the trust story.</p>
+        <p><strong>Orca Shield.</strong> For websites under attack by AI agents: lure, misdirect, trap, block. Watch mode is one tag, about two minutes, nothing blocked.</p>
+        <p>The umbrella: Zero is the red-team model, the gateway is the blue-team control plane. Same key, same gateway, same policy layer.</p>
+    </div>
+
+    <div class="card">
+        <h2>4. Messaging: how we talk</h2>
+        <p>"Proof, not vibes." Every claim carries a number or a link. The zero markup is structural, not a promotion. Plain words, no pretending, competitors praised when right and named with sources when not. One rule we never bend: we do not discount $0.</p>
+        <p>Fluff-to-Fact: a claim without a number is fluff. Every message carries a verifiable number: price per million tokens, a benchmark, a context window.</p>
+        <h3>One-liners by product</h3>
+        <ul>
+            <li>Gateway: "One endpoint in front of 200+ models that picks per call, so the cheap passes stay cheap and a degraded lab does not take your product down. No markup on tokens."</li>
+            <li>Cyber: "The model that finds real P0/P1s and zero-days, and doesn't cry wolf. Fewer reports, more validated and fixed."</li>
+            <li>Shield: "AI-native defense against attack agents."</li>
+        </ul>
+        <h3>Benchmarks, exactly as to phrase them</h3>
+        <p>Every benchmark gets the label: "our reported numbers, not an independent audit." The replay pilot is the defense when a number gets challenged; never argue the number, open the replay.</p>
+        <ul>
+            <li>Gateway: 75.5% on RouterArena (ahead of GPT-5's 74.0), 99% with escalation, 40+% lower inference spend with under 1% quality delta, 0% markup on every tier.</li>
+            <li>Cyber: CyberGym 98%+ on the full eval (ours, run on the OrcaCyber harness), Cybench 100, CVE-Bench 95.8 (evaluable subset), HumanEval+ 93.9, SWE-bench Pro 76.5 (those four vendor-reported). 1M context, 128K output.</li>
+            <li>Cost line: $3 per million tokens in against $25 for the named competitor, roughly an eighth. The $125 output figure stays out of rep copy until verified.</li>
+        </ul>
+        <h3>Persona hooks: open with what they are measured on</h3>
+        <table>
+            <tr><th>Persona</th><th>Opening question</th></tr>
+            <tr><td>FinOps</td><td>"What does a request cost you today?"</td></tr>
+            <tr><td>Platform</td><td>"What happens mid-sprint when a provider throttles?"</td></tr>
+            <tr><td>Security</td><td>"What does your reviewer need to see?"</td></tr>
+            <tr><td>AI product</td><td>"How often do you swap models, and what does it cost?"</td></tr>
+            <tr><td>Agent builders</td><td>"What stops your agent doing something you would not approve?"</td></tr>
+            <tr><td>Inference platforms</td><td>"How does your scoring read our failovers?"</td></tr>
+        </table>
+    </div>
+
+    <div class="card">
+        <h2>5. The pitch</h2>
+        <h3>The 30-second gateway pitch</h3>
+        <p>"OrcaRouter is an AI gateway: one API endpoint that connects to 200+ models, handles failover when models go down, saves 30-50% on AI costs, and screens every prompt for security. Zero markup on model costs. One line of code."</p>
+        <h3>One line per segment</h3>
+        <ul>
+            <li>Agent builders: "You built the orchestration and your own eval. We sit at the model layer under it, and your harness measures us."</li>
+            <li>Workflow automation: "One endpoint replaces N provider integrations, and failover means a lab wobble does not stall the queue."</li>
+            <li>MSSPs: "You already sell security as a service. Zero lets you sell it at 1/8 the model cost, behind your own policy layer."</li>
+            <li>Bug bounty: "Validation at machine speed, before human review. Reproduce, then accept."</li>
+            <li>Product security: "Drop Zero into your CI/CD harness and validate exploitability before code reaches production. It costs less than the review meeting it replaces."</li>
+            <li>OpenRouter users: quote their own 5.5% fee, do the arithmetic at their volume, ask how they think about that line item.</li>
+        </ul>
+        <h3>Discovery, 15 minutes</h3>
+        <p>Open with the signal that got you in the door. Three questions: what happens when your provider degrades, where does sensitive data flow through your stack, what do you spend on inference. Show ONE pillar, never all three. Close, set the next step.</p>
+        <h3>The cyber demo, 10 minutes</h3>
+        <p>Open on the pain: "How much of your team's week goes to false positives?" Show the model id and the 1M context. Run the quickstart against a small auth codebase the customer owns. Show the structured finding, hand it a tool, close on access: "You're business-verified, start at orcarouter.ai/research, usually same day." Never demo offensive work without a live authorized engagement.</p>
+    </div>
+
+    <div class="card">
+        <h2>6. Plays: how we run the motion</h2>
+        <table>
+            <tr><th>Tier</th><th>Play</th><th>When</th></tr>
+            <tr><td>RED</td><td>P1 attack-our-model</td><td>Invite them to attack Zero against an authorized target.</td></tr>
+            <tr><td>RED</td><td>P2 mini red-team / P4 CTF invites</td><td>Research-grade audiences and the training community.</td></tr>
+            <tr><td>BLUE</td><td>P2 security firms, P5 dossier, P6 newsjack</td><td>Trigger-based openers, prep dossiers, newsjack their week.</td></tr>
+            <tr><td>DROP</td><td>Gateway campaign</td><td>Engineers at non-security companies.</td></tr>
+            <tr><td>GRAY</td><td>Tailored angle</td><td>One-offs.</td></tr>
+            <tr><td>All</td><td>OpenRouter fee-math wedge</td><td>Documented OpenRouter users, arithmetic from their own docs.</td></tr>
+            <tr><td>All</td><td>Three-touch social</td><td>Comment, engage again, warm DM. The meeting comes from LinkedIn.</td></tr>
+        </table>
+        <h3>Channels</h3>
+        <ul>
+            <li><strong>LinkedIn:</strong> the meeting channel. Profile as storefront, three-touch sequence, warm DM after two or three public sightings. Hard rules: max 10 connection requests a day, no automation, no pitching in a connection request.</li>
+            <li><strong>Discord:</strong> credibility first. Named servers: Anthropic Developer, Latent Space, Mistral, Hugging Face (#smolagents), LocalLLaMA, LangChain; Red Team Village, OffSec, John Hammond, Black Hills, NahamSec, The Cyber Mentor. No cold DMs, so answer real questions, then add and message.</li>
+            <li><strong>MCP registries:</strong> Glama (~89k servers), PulseMCP, Smithery, mcp.so. A company publishing an MCP server is already building agents. Find the maker, reach them on LinkedIn or X.</li>
+            <li><strong>Product Hunt:</strong> the upvoters and commenters on adjacent products have already told you they have the problem.</li>
+            <li><strong>X:</strong> live pain searches, "Mythos cost", "LLM routing", "Cybench", "P-0 vulnerability". The people posting are the end users.</li>
+        </ul>
+        <h3>Follow-up</h3>
+        <p>Day 0: a one-pager with a calendar link and a nod to the trigger. Day 3: connect on LinkedIn. Day 7: a new insight, not a nudge. Day 14: a clean breakup email.</p>
+    </div>
+
+    <div class="card">
+        <h2>7. Objections</h2>
+        <table>
+            <tr><th>They say</th><th>We say</th></tr>
+            <tr><td>"We're happy with OpenAI."</td><td>"It's insurance, and insurance that pays for itself."</td></tr>
+            <tr><td>"We'll build this in-house."</td><td>"Most teams spend 3-6 months building routing, failover, and guardrails, and then they own re-benchmarking a moving catalogue forever."</td></tr>
+            <tr><td>"Security won't approve a proxy."</td><td>"We deploy in your VPC. Data never leaves your perimeter. We're the firewall, not a man-in-the-middle."</td></tr>
+            <tr><td>"We built failover internally."</td><td>"What about partial failures, where the model returns garbage instead of errors?"</td></tr>
+            <tr><td>"We use OpenRouter."</td><td>"OpenRouter routes. OrcaRouter governs. Zero markup either way, but only OrcaRouter ships the agent firewall, the compliance packs, and zero data retention."</td></tr>
+            <tr><td>"The benchmarks are self-reported."</td><td>"Correct, they're ours, and the test set was small. That's exactly why it's cheap to test it yourself: your own targets at $3 per million."</td></tr>
+            <tr><td>"Why is it gated?"</td><td>"The model is genuinely capable of exploit development. Gating keeps it to verified, authorized teams, which is who you want next to you."</td></tr>
+            <tr><td>"We already use GPT or Claude for security."</td><td>"General models guess at attack paths. Zero is built to reproduce and validate exploits, with a 1M-token context over the whole codebase."</td></tr>
+            <tr><td>"We're not a cyber company."</td><td>"If you ship code or handle sensitive data, someone on your team is doing security work. Zero finds the bugs; the gateway keeps things safe. One key."</td></tr>
+            <tr><td>"Can you do better on price?"</td><td>"Our fee is $0.00 on every plan. The question is which plan features you need."</td></tr>
+        </table>
+    </div>
+
+    <div class="card">
+        <h2>8. Deal mechanics</h2>
+        <ul>
+            <li><strong>The close:</strong> "We typically do a 90-day POC, monthly payments. If it doesn't deliver by day 90, you walk."</li>
+            <li><strong>The floor:</strong> the committed minimum is a floor on spend, never a fee. We do not discount $0 and never refund or discount during a POC.</li>
+            <li><strong>The pilot:</strong> week 1 replay on their own logs, weeks 2-3 shadow, week 4 canary, then the committed minimum. "Miss the threshold and you walk, keeping the measurement."</li>
+            <li><strong>The cyber gate:</strong> work email, passkey, $0 card check, Security AUP, business verification. Most approvals instant. Offensive work only inside a live authorized engagement, and a fixed safety floor can never be turned off.</li>
+            <li><strong>Prices to quote live:</strong> Team $499/mo, Zero $3/$7.50 per 1M, Ultra $5/$10, OrcaC2 $0.001 per call, OrcaPod from $500/mo. The $125 Mythos output figure stays out of rep copy until verified.</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2>9. Metrics</h2>
+        <p>Meetings booked per channel is the outcome. Reply rate per template is the leading indicator: kill anything under 2%, scale anything over 8%. Twelve completions a month per rep, or the one-on-ones start.</p>
+        <p>The receipts: our own outreach won deals at 63.6% versus 5.8% for outsourced leads, $4,800 median deal, 37 median days to close. The best DM hook: "If someone got access to your AI bot's API key tomorrow, what data would they walk away with?"</p>
+    </div>
+
+    <div class="card">
+        <h2>10. Collateral: what to use where</h2>
+        <table>
+            <tr><th>Stage</th><th>Use</th></tr>
+            <tr><td>Research and prospecting</td><td>The enablement hub (standard, grader, coaching board), the social selling playbook with templates A-E, the competitive battlecard.</td></tr>
+            <tr><td>First touch</td><td>The messaging reference set: the $3 vs $25 one-liner, the trigger-based openers, the fee-math template.</td></tr>
+            <tr><td>The pitch</td><td>The product enablement page (gateway, with receipts), the Enterprise Briefing deck and presenter's guide, the pitch refresh.</td></tr>
+            <tr><td>Objections</td><td>The competitive battlecard and the competitive KB (Weave, Nadir, the counters).</td></tr>
+            <tr><td>The deal</td><td>Quote live: orcarouter.ai/pricing, the model pages, orcarouter.ai/pod. The replay pilot is the proof, not the deck.</td></tr>
+            <tr><td>Training</td><td>The Zero training page, the Shield training page, the AE knowledge base (six skills), the mission briefs.</td></tr>
+        </table>
+        <p>Full asset list with URLs lives on the Assets tab.</p>
+    </div>
+
+</div>
+
+<!-- WHAT WE LEARNED -->
+<div class="section" id="learned">
+    <div class="card">
+        <h2>What the field taught us</h2>
+        <h3>1. Warm beats cold, by a lot</h3>
+        <p>A message to someone who has seen you two or three times replies 5-10x more often than a cold DM. The message is the harvest, not the planting.</p>
+        <h3>2. Numbers win</h3>
+        <p>A claim without a number is fluff. We made that a rule, and it is still the most common miss in our own live messages.</p>
+        <h3>3. Honesty is the edge</h3>
+        <p>The replay pilot, the vendor-reported labels, "not an autonomous pentest agent". Security buyers smell overclaim instantly, and one phrase got flagged twice in a single batch for exactly that.</p>
+        <h3>4. Channels do different jobs</h3>
+        <p>Discord and X build credibility and surface pain. LinkedIn books the meeting. Discord has no cold DMs, so you earn them in public first.</p>
+        <h3>5. Know the signer</h3>
+        <p>Researchers pull from the bottom, the CISO signs from the top. The Apollo sweep says the volume title at pentest firms is Principal Security Consultant, and the CISO is the signature.</p>
+        <h3>6. Two motions, one voice</h3>
+        <p>The gateway and the cyber line are different buyers and different rhythms. They get mixed up, and the grader catches it. Keep them separate under one brand.</p>
+        <h3>7. Numbers drift</h3>
+        <p>Team pricing went from $49 to $499. A docs page said "coming soon" while the site sold the product. The fix is the rule: quote the live page, date everything.</p>
+        <h3>8. December is for building</h3>
+        <p>The freeze runs mid-December to early January. Protect what can close by December 18, then build through the quiet. Budgets reopen January 5.</p>
+    </div>
+</div>
+
+<!-- THE BUILD -->
+<div class="section" id="build">
+    <div class="card">
+        <h2>Where the build goes</h2>
+        <p>The research is done. The build is one playbook per motion, written as decisions instead of documents: scope, who, channels, messaging, plays, objections, deal mechanics, metrics, assets, owner. The test: a new rep picks it up and runs a week of outreach without asking.</p>
+        <ul>
+            <li><strong>Two playbooks, one voice.</strong> Gateway and cyber, never merged. Shield folds into the cyber book.</li>
+            <li><strong>The per-segment play matrix.</strong> Nine rows from the target map, each with opener, play, CTA, and grader checks.</li>
+            <li><strong>Channel plays written out.</strong> Discord earns the DM, X builds the account, OpenRouter runs the fee math, LinkedIn books the meeting.</li>
+            <li><strong>Metrics split.</strong> Meetings booked per channel is the outcome; reply rate is the leading indicator.</li>
+            <li><strong>The archive is a library, not a graveyard.</strong> Historical messaging stays, labeled superseded, mined for lines that still work.</li>
+            <li><strong>December is the research month.</strong> Close what can close by the 18th, then build through the freeze.</li>
+        </ul>
+    </div>
+</div>
+
+<!-- ASSETS -->
+<div class="section" id="assets">
+    <div class="card">
+        <h2>Assets and where they live</h2>
+        <table>
+            <tr><th>Asset</th><th>Where</th><th>Status</th></tr>
+            <tr><td>SDR enablement hub: standard, grader, messaging board, coaching</td><td>jaccobtruax-jpg.github.io/orcarouter-enablement</td><td>Live, updated Oct 31</td></tr>
+            <tr><td>OrcaCyber Zero sales training</td><td>jaccobtruax-jpg.github.io/orcacyber-zero-training</td><td>Live, built Nov 5</td></tr>
+            <tr><td>Orca Shield training session page</td><td>jaccobtruax-jpg.github.io/orca-shield-training</td><td>Live, Nov 19</td></tr>
+            <tr><td>Product enablement: the gateway pitch with receipts</td><td>orca-sales-assets/enablement/orca-product-enablement</td><td>Live, built Sep 17</td></tr>
+            <tr><td>Competitive battlecard v2</td><td>orca-sales-assets/index.html</td><td>Aug 2026; price flag ($49 vs $499)</td></tr>
+            <tr><td>Competitive KB: Weave, Nadir, counters</td><td>orcarouter-enablement/ae-kb</td><td>Newer, the better source</td></tr>
+            <tr><td>Enterprise Briefing, 12 slides, and presenter's guide</td><td>Drive and orca-sales-assets/enablement/enterprise-briefing.html</td><td>2026</td></tr>
+            <tr><td>Social selling playbook, templates A-E</td><td>orca-sales-assets/enablement/gtm-playbook</td><td>Oct 2026</td></tr>
+            <tr><td>Pitch refresh and vocabulary gap study</td><td>orca-sales-assets/pitch</td><td>Sep 2026</td></tr>
+            <tr><td>AE knowledge base, six skills</td><td>orcarouter-enablement/ae-kb</td><td>Installable per AE</td></tr>
+            <tr><td>July 2026 baseline playbook and Master KB</td><td>jaccobtruax-jpg.github.io/orca-playbook</td><td>Archived, superseded, kept live</td></tr>
+            <tr><td>Outreach engine v1.2: 8 plays, message library, mission briefs</td><td>orcacyber-outreach-skill (private)</td><td>Distilled on the hub</td></tr>
+            <tr><td>December kickoff with the seasonal playbook</td><td>Ephemeral tunnel, Dec 1</td><td>Preview; permanent home pending</td></tr>
+            <tr><td>OrcaPod live page</td><td>orcarouter.ai/pod</td><td>Live; docs page lags</td></tr>
+        </table>
+        <p>Sources: repo trees, live pages, and field records as of Dec 2, 2026. Private repo content is represented through the hub pending a refreshed GitHub token.</p>
+        <p><span class="badge">Build date: Dec 2, 2026</span></p>
+    </div>
+</div>
+
+</div>
+
+<script>
+var topLevel = (function(id){
+    return (id === 'arc' || id === 'playbook' || id === 'learned' || id === 'build' || id === 'assets');
+});
+function showTopTab(id){
+    var sections = document.querySelectorAll('.section');
+    for (var i = 0; i < sections.length; i++){
+        sections[i].classList.remove('active');
+    }
+    var target = document.getElementById(id);
+    if (target){
+        target.classList.add('active');
+        target.scrollIntoView({behavior: 'smooth', block: 'start'});
+    }
+    var links = document.querySelectorAll('.nav a');
+    for (var j = 0; j < links.length; j++){
+        links[j].classList.remove('active');
+    }
+    var navLink = document.getElementById('nav-' + id);
+    if (navLink){
+        navLink.classList.add('active');
+    }
+}
+</script>
+</body>
+</html>
